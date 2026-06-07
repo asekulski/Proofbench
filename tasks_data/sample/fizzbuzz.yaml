@@ -1,0 +1,13 @@
+id: fizzbuzz
+kind: code
+language: python
+entry_point: fizzbuzz
+prompt: |
+  Implement a Python function fizzbuzz(n) that returns a list of strings for the
+  numbers 1 through n inclusive. For multiples of three use "Fizz", for multiples
+  of five use "Buzz", for multiples of both use "FizzBuzz", and otherwise use the
+  number itself as a string.
+tests:
+  - "assert fizzbuzz(5) == ['1', '2', 'Fizz', '4', 'Buzz']"
+  - "assert fizzbuzz(15)[-1] == 'FizzBuzz'"
+  - "assert fizzbuzz(3) == ['1', '2', 'Fizz']"

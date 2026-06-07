@@ -1,0 +1,27 @@
+name: sample
+description: >
+  A small set of Python coding problems used to demonstrate Proofbench. It runs
+  offline against two fixture-backed mock models so you can see the full pipeline
+  without any API keys.
+
+tasks_dir: tasks_data/sample
+
+providers:
+  - mock:strong
+  - mock:weak
+
+metrics:
+  - name: functional
+    weight: 0.6
+  - name: quality
+    weight: 0.2
+  - name: latency
+    weight: 0.1
+  - name: cost
+    weight: 0.1
+
+sandbox:
+  backend: local
+  timeout_seconds: 10
+
+concurrency: 8

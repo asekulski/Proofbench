@@ -1,0 +1,13 @@
+id: word-count
+kind: code
+language: python
+entry_point: word_count
+prompt: |
+  Implement a Python function word_count(text) that returns a dictionary mapping
+  each distinct word to the number of times it appears. Split on whitespace and
+  compare words case-insensitively, so "The" and "the" count as the same word.
+  An empty string returns an empty dictionary.
+tests:
+  - "assert word_count('the cat the dog') == {'the': 2, 'cat': 1, 'dog': 1}"
+  - "assert word_count('') == {}"
+  - "assert word_count('Hi hi HI') == {'hi': 3}"

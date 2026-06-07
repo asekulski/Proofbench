@@ -1,0 +1,13 @@
+id: two-sum
+kind: code
+language: python
+entry_point: two_sum
+prompt: |
+  Implement a Python function two_sum(nums, target) that returns the indices of
+  the two numbers in the list nums that add up to target. You may assume exactly
+  one valid answer exists and you may not use the same element twice. Return the
+  two indices in a list.
+tests:
+  - "assert sorted(two_sum([2, 7, 11, 15], 9)) == [0, 1]"
+  - "assert sorted(two_sum([3, 2, 4], 6)) == [1, 2]"
+  - "assert sorted(two_sum([3, 3], 6)) == [0, 1]"

@@ -1,0 +1,13 @@
+id: fibonacci
+kind: code
+language: python
+entry_point: fibonacci
+prompt: |
+  Implement a Python function fibonacci(n) that returns the nth Fibonacci number
+  using zero-based indexing, so fibonacci(0) is 0, fibonacci(1) is 1, and each
+  later value is the sum of the two before it.
+tests:
+  - "assert fibonacci(0) == 0"
+  - "assert fibonacci(1) == 1"
+  - "assert fibonacci(10) == 55"
+  - "assert fibonacci(20) == 6765"
