@@ -1,0 +1,33 @@
+id: parse-query-string
+kind: code
+language: python
+entry_point: parse_query
+prompt: |
+  Implement a Python function parse_query(qs) that parses a URL query string
+  (without the leading '?') into a dictionary mapping each key to a LIST of its
+  values in order of appearance. Split pairs on '&' and split each pair on the
+  FIRST '=' only. A pair with no '=' maps the key to the empty string ''. Decode
+  '+' as a space and percent-encoded sequences such as '%20' in both keys and
+  values. An empty input string returns an empty dictionary.
+tests:
+  - "assert parse_query('a=1&b=2') == {'a': ['1'], 'b': ['2']}"
+  - "assert parse_query('a=1&a=2') == {'a': ['1', '2']}"
+  - "assert parse_query('') == {}"
+  - "assert parse_query('flag') == {'flag': ['']}"
+  - "assert parse_query('name=John+Doe') == {'name': ['John Doe']}"
+  - "assert parse_query('q=C%23&lang=en%2DUS') == {'q': ['C#'], 'lang': ['en-US']}"
+  - "assert parse_query('eq=a=b') == {'eq': ['a=b']}"
+reference: |
+  from urllib.parse import unquote_plus
+
+  def parse_query(qs):
+      result = {}
+      if not qs:
+          return result
+      for pair in qs.split('&'):
+          key, sep, value = pair.partition('=')
+          result.setdefault(unquote_plus(key), []).append(unquote_plus(value))
+      return result
+metadata:
+  difficulty: medium
+  probes: careful reading of a multi-clause specification
