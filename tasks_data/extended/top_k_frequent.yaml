@@ -1,0 +1,26 @@
+id: top-k-frequent
+kind: code
+language: python
+entry_point: top_k_frequent
+prompt: |
+  Implement a Python function top_k_frequent(words, k) that returns a list of the k
+  most frequent strings in the list words, ordered from most frequent to least
+  frequent. When two words have the same frequency, order them alphabetically
+  (ascending). You may assume 1 <= k <= number of distinct words.
+tests:
+  - "assert top_k_frequent(['a', 'b', 'a'], 1) == ['a']"
+  - "assert top_k_frequent(['b', 'a'], 2) == ['a', 'b']"
+  - "assert top_k_frequent(['x', 'y', 'x', 'y', 'z'], 2) == ['x', 'y']"
+  - "assert top_k_frequent(['the', 'day', 'is', 'sunny', 'the', 'the', 'the', 'sunny', 'is', 'is'], 4) == ['the', 'is', 'sunny', 'day']"
+  - "assert top_k_frequent(['i', 'love', 'leetcode', 'i', 'love', 'coding'], 3) == ['i', 'love', 'coding']"
+  - "assert top_k_frequent(['solo'], 1) == ['solo']"
+reference: |
+  from collections import Counter
+
+  def top_k_frequent(words, k):
+      counts = Counter(words)
+      ranked = sorted(counts, key=lambda w: (-counts[w], w))
+      return ranked[:k]
+metadata:
+  difficulty: medium
+  probes: instruction following on an explicit tie-breaking rule

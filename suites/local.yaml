@@ -1,0 +1,49 @@
+name: open-weights
+description: >
+  Ten Python coding tasks run against four open-weight models served locally by
+  Ollama. Every generated candidate is executed against the task's tests inside
+  a network-isolated Docker sandbox.
+
+tasks:
+  - tasks_data/sample/fibonacci.yaml
+  - tasks_data/sample/fizzbuzz.yaml
+  - tasks_data/sample/is_palindrome.yaml
+  - tasks_data/sample/two_sum.yaml
+  - tasks_data/sample/word_count.yaml
+  - tasks_data/extended/lru_cache.yaml
+  - tasks_data/extended/merge_intervals.yaml
+  - tasks_data/extended/parse_query_string.yaml
+  - tasks_data/extended/spiral_order.yaml
+  - tasks_data/extended/top_k_frequent.yaml
+
+providers:
+  - ollama:gemma3:12b
+  - ollama:qwen3.5:9b
+  - ollama:qwen3:14b
+  - ollama:gpt-oss:20b
+
+provider_options:
+  ollama:
+    num_predict: 4096
+
+metrics:
+  - name: functional
+    weight: 0.6
+  - name: quality
+    weight: 0.2
+  - name: latency
+    weight: 0.1
+  - name: cost
+    weight: 0.1
+    options:
+      prices:
+        "gpt": [0.0, 0.0]
+        "gemma": [0.0, 0.0]
+        "qwen": [0.0, 0.0]
+
+sandbox:
+  backend: docker
+  timeout_seconds: 10
+  image: python:3.11-slim
+
+concurrency: 1
